@@ -1,0 +1,40 @@
+<script>
+(function(){
+  'use strict';
+  // Работа без интернета
+  if ('serviceWorker' in navigator && location.protocol !== 'file:'){
+    window.addEventListener('load', function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); });
+  }
+
+  // Подсказка «На экран Домой»
+  var KEY = 'nalivnoy-pol-install-hidden';
+  var box = document.getElementById('install');
+  var standalone = window.navigator.standalone === true || window.matchMedia('(display-mode: standalone)').matches;
+  var hidden = false;
+  try { hidden = localStorage.getItem(KEY) === '1'; } catch (e) {}
+  var ua = navigator.userAgent || '';
+  var isIOS = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  if (!standalone && !hidden && isIOS) box.hidden = false;
+
+  var deferred = null;
+  window.addEventListener('beforeinstallprompt', function(e){
+    e.preventDefault();
+    deferred = e;
+    if (standalone || hidden) return;
+    document.getElementById('install-text').textContent = 'Калькулятор будет открываться как приложение и работать без интернета.';
+    document.getElementById('install-go').hidden = false;
+    box.hidden = false;
+  });
+  document.getElementById('install-go').addEventListener('click', function(){
+    if (!deferred) return;
+    deferred.prompt();
+    deferred.userChoice.finally(function(){ deferred = null; box.hidden = true; });
+  });
+  document.getElementById('install-x').addEventListener('click', function(){
+    box.hidden = true;
+    try { localStorage.setItem(KEY, '1'); } catch (e) {}
+  });
+})();
+</script>
+</body>
+</html>

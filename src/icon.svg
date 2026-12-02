@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <filter id="glow" x="-20%" y="-300%" width="140%" height="700%">
+      <feGaussianBlur stdDeviation="9"/>
+    </filter>
+  </defs>
+  <rect width="512" height="512" fill="#1B2023"/>
+  <rect x="0" y="300" width="512" height="212" fill="#D3D9DA"/>
+  <path d="M0 428 C 90 436, 150 470, 222 462 S 340 398, 402 404 S 480 430, 512 420 L512 512 L0 512 Z" fill="#8C928D"/>
+  <path d="M0 428 C 90 436, 150 470, 222 462 S 340 398, 402 404 S 480 430, 512 420" fill="none" stroke="#FF5E40" stroke-width="7" stroke-dasharray="4 10" stroke-linecap="round" opacity=".9"/>
+  <rect x="0" y="293" width="512" height="14" fill="#FF5E40" filter="url(#glow)" opacity=".9"/>
+  <rect x="0" y="295" width="512" height="10" fill="#FF5E40"/>
+  <circle cx="110" cy="300" r="34" fill="#FF5E40" filter="url(#glow)" opacity=".85"/>
+  <circle cx="110" cy="300" r="24" fill="#FF5E40"/>
+  <circle cx="110" cy="300" r="9" fill="#FFE3DC"/>
+  <path d="M312 322 v78 M292 322 h40 M292 400 h40" stroke="#1B2023" stroke-width="10" stroke-linecap="round" fill="none"/>
+</svg>
