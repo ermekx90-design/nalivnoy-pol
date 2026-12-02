@@ -1,7 +1,7 @@
 /* Наливной пол — работа без интернета.
    Страница: сначала сеть (чтобы обновления приходили сразу), без сети — из кэша.
    Иконки и манифест: из кэша. Шрифты Google: из кэша, обновляются в фоне. */
-var VERSION = 'np-202612021746';
+var VERSION = 'np-202612021800';
 var CORE = ['./', './index.html', './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', function(e){

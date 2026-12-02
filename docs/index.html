@@ -158,6 +158,7 @@ h1{margin:0;font:600 clamp(30px,8vw,42px)/1 var(--f-display);text-transform:uppe
 .mix span.spec{font-size:12.5px;color:var(--muted);line-height:1.35;font-variant-numeric:tabular-nums}
 .mix[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);box-shadow:inset 0 0 0 1px var(--accent)}
 .mix[aria-pressed="true"] .tag{color:var(--accent)}
+.mix[data-val="custom"]{grid-column:1 / -1}
 
 /* switch */
 .sw{position:relative;display:inline-flex;flex:none;cursor:pointer}
@@ -508,13 +509,17 @@ h1{margin:0;font:600 clamp(30px,8vw,42px)/1 var(--f-display);text-transform:uppe
       rate: '1,9', bag: '20', water: '', tmin: 5, tmax: 60,
       rateNote: 'У продавцов 1,8–2,0 кг/м² на 1 мм. Слой 5–60 мм.',
       waterNote: 'Воду на мешок в открытых источниках не нашёл. Впишите с упаковки, и вода появится в ведомости.' },
+    { id: 'easy', name: 'Bergauf Easy Boden', short: 'Изи Боден', base: 'цементный', kind: 'cement',
+      rate: '1,5', bag: '25', water: '', tmin: null, tmax: null,
+      rateNote: 'Ваша норма.',
+      waterNote: 'Воду на мешок впишите с упаковки, и она появится в ведомости.' },
     { id: 'v4080', name: 'Ветонит 4080', short: 'Ветонит 4080', base: 'гипсовый', kind: 'gypsum',
-      rate: '1,6', bag: '20', water: '6,2', tmin: 10, tmax: 80,
-      rateNote: 'У продавцов 1,4–1,6 кг/м² на 1 мм. Слой 10–80 мм, только сухие помещения.',
+      rate: '1,5', bag: '20', water: '6,2', tmin: 10, tmax: 80,
+      rateNote: 'Ваша норма. Слой 10–80 мм, только сухие помещения.',
       waterNote: 'Продавцы пишут 5,6–6,8 л на мешок 20 кг. Стоит середина, сверьте с мешком.' },
     { id: 'fast', name: 'Ветонит Фаст Левел', short: 'Фаст Левел', base: 'гибридный', kind: 'cement',
       rate: '1,6', bag: '20', water: '5,3', tmin: 3, tmax: 60,
-      rateNote: 'У продавцов 1,5–1,7 кг/м² на 1 мм. Слой 3–60 мм.',
+      rateNote: 'Ваша норма. Слой 3–60 мм.',
       waterNote: 'В карточке 5,2–5,4 л на мешок 20 кг.' },
     { id: 'custom', name: 'Своя смесь', short: 'смесь', base: 'любая',
       rate: '1,6', bag: '25', water: '', tmin: null, tmax: null,
@@ -549,7 +554,7 @@ h1{margin:0;font:600 clamp(30px,8vw,42px)/1 var(--f-display);text-transform:uppe
     MIXES.forEach(function(m){ mixes[m.id] = { rate: m.rate, bag: m.bag, water: m.water, price: '' }; });
     mixes.custom.name = ''; mixes.custom.tmin = ''; mixes.custom.tmax = '';
     return {
-      v: 6,
+      v: 7,
       mix: 'boden',
       currency: 'тг',
       mixes: mixes,
@@ -579,7 +584,7 @@ h1{margin:0;font:600 clamp(30px,8vw,42px)/1 var(--f-display);text-transform:uppe
       var raw = localStorage.getItem(KEY);
       if (raw){
         var s = JSON.parse(raw);
-        if (s && s.v >= 2 && s.v <= 6){
+        if (s && s.v >= 2 && s.v <= 7){
           if (s.v === 2){
             if (s.mixes && s.mixes.boden && s.mixes.boden.bag === '25') s.mixes.boden.bag = '20';
             if (Array.isArray(s.items)) s.items.forEach(function(it){
@@ -607,6 +612,10 @@ h1{margin:0;font:600 clamp(30px,8vw,42px)/1 var(--f-display);text-transform:uppe
               if (ra > 0) s.geo.area = String(Math.round(ra * 100) / 100).replace('.', ',');
             }
             s.v = 6;
+          }
+          if (s.v === 6){
+            if (s.mixes && s.mixes.v4080 && s.mixes.v4080.rate === '1,6') s.mixes.v4080.rate = '1,5';
+            s.v = 7;
           }
           var st = merge(defaults(), s);
           st.items = st.items.filter(function(it){ return it && typeof it === 'object' && it.id; });
@@ -840,7 +849,8 @@ h1{margin:0;font:600 clamp(30px,8vw,42px)/1 var(--f-display);text-transform:uppe
 
     // mix notes
     var d = mixDef(state.mix), m = state.mixes[state.mix];
-    $('#m-rate-note').textContent = d.rateNote;
+    var r10 = num(m.rate);
+    $('#m-rate-note').textContent = (r10 > 0 ? fmt(r10 * 10, 1) + ' кг на 1 м² при слое 10 мм. ' : '') + d.rateNote;
     var waterNote = d.waterNote;
     var bag = num(m.bag), water = num(m.water);
     if (bag > 0 && water > 0) waterNote = (waterNote ? waterNote + ' ' : '') + '≈ ' + fmt(water / bag, 2) + ' л на 1 кг.';
