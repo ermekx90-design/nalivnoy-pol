@@ -468,9 +468,9 @@ h1{margin:0;font:600 clamp(30px,8vw,42px)/1 var(--f-display);text-transform:uppe
       rate: '1,9', bag: '20', water: '', tmin: 5, tmax: 60,
       rateNote: 'У продавцов 1,8–2,0 кг/м² на 1 мм. Слой 5–60 мм.',
       waterNote: 'Воду на мешок в открытых источниках не нашёл. Впишите с упаковки, и вода появится в ведомости.' },
-    { id: 'easy', name: 'Bergauf Easy Boden', short: 'Изи Боден', base: 'цементный', kind: 'cement',
-      rate: '1,5', bag: '25', water: '', tmin: null, tmax: null,
-      rateNote: 'Ваша норма.',
+    { id: 'easy', name: 'Bergauf Easy Boden', short: 'Изи Боден', base: 'гибридный', kind: 'cement',
+      rate: '1,5', bag: '25', water: '', tmin: 6, tmax: null,
+      rateNote: 'Ваша норма. У продавцов 14–16 кг на 1 м² при 10 мм, слой от 6 мм.',
       waterNote: 'Воду на мешок впишите с упаковки, и она появится в ведомости.' },
     { id: 'v4080', name: 'Ветонит 4080', short: 'Ветонит 4080', base: 'гипсовый', kind: 'gypsum',
       rate: '1,5', bag: '20', water: '6,2', tmin: 10, tmax: 80,
@@ -724,7 +724,7 @@ h1{margin:0;font:600 clamp(30px,8vw,42px)/1 var(--f-display);text-transform:uppe
       var title = d.id === 'custom' ? (m.name || 'Своя смесь') : d.name;
       return '<button type="button" class="mix" data-set="mix" data-val="' + d.id + '" aria-pressed="' + (state.mix === d.id) + '">' +
         '<span class="tag">' + esc(d.base) + '</span><b>' + esc(title) + '</b>' +
-        '<span class="spec">' + esc(m.bag || '—') + ' кг · ' + esc(m.rate || '—') + ' кг/м²·мм' + (d.tmin != null ? ' · ' + d.tmin + '–' + d.tmax + ' мм' : '') + '</span>' +
+        '<span class="spec">' + esc(m.bag || '—') + ' кг · ' + esc(m.rate || '—') + ' кг/м²·мм' + (d.tmin != null ? ' · ' + (d.tmax != null ? d.tmin + '–' + d.tmax + ' мм' : 'от ' + d.tmin + ' мм') : '') + '</span>' +
       '</button>';
     }).join('');
   }
